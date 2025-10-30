@@ -7,6 +7,7 @@ from utils import save_matv73
 import cv2
 import numpy as np
 import itertools
+
 parser = argparse.ArgumentParser(description="SSR")
 parser.add_argument('--method', type=str, default='mst_plus_plus')
 parser.add_argument('--pretrained_model_path', type=str, default='./model_zoo/mst_plus_plus.pth')
@@ -18,6 +19,7 @@ parser.add_argument("--gpu_id", type=str, default='0')
 opt = parser.parse_args()
 os.environ["CUDA_DEVICE_ORDER"] = 'PCI_BUS_ID'
 os.environ["CUDA_VISIBLE_DEVICES"] = opt.gpu_id
+
 if not os.path.exists(opt.outf):
     os.makedirs(opt.outf)
 
